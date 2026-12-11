@@ -6,6 +6,7 @@ import { Wave } from "../ui/Wave";
 import { Botanical } from "../ui/Botanical";
 import { images } from "@/content/images";
 import type { Dict, Locale } from "@/i18n/config";
+import { withBase } from "@/lib/base";
 
 type Key = keyof Dict["offer"]["categories"];
 const cards: { key: Key; menuId: string; className: string; ratio: string }[] = [
@@ -27,7 +28,7 @@ export function Offer({ locale, t }: { locale: Locale; t: Dict["offer"] }) {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading id="ponuda-naslov" eyebrow={t.eyebrow} title={t.title} className="max-w-2xl" />
           <Reveal delay={0.2} className="shrink-0">
-            <a href={`/${locale}/jelovnik`} className="btn-outline-dark group">
+            <a href={withBase(`/${locale}/jelovnik`)} className="btn-outline-dark group">
               {t.cta}
               <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} />
             </a>
@@ -40,7 +41,7 @@ export function Offer({ locale, t }: { locale: Locale; t: Dict["offer"] }) {
             return (
               <Reveal as="li" key={c.key} delay={(i % 3) * 0.1} className={c.className} amount={0.15}>
                 <a
-                  href={`/${locale}/jelovnik#${c.menuId}`}
+                  href={withBase(`/${locale}/jelovnik#${c.menuId}`)}
                   className="group relative block h-full overflow-hidden bg-forest"
                   aria-label={`${name} — ${t.explore}`}
                 >

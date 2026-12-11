@@ -5,9 +5,10 @@ import { Wave } from "./ui/Wave";
 import { FacebookIcon, InstagramIcon } from "./ui/SocialIcons";
 import { site, telHref } from "@/content/site";
 import type { Dict, Locale } from "@/i18n/config";
+import { withBase } from "@/lib/base";
 
 export function Footer({ locale, t, nav, contact }: { locale: Locale; t: Dict["footer"]; nav: Dict["nav"]; contact: Dict["contact"] }) {
-  const base = `/${locale}`;
+  const base = withBase(`/${locale}`);
   const links = [
     { label: nav.home, href: base },
     { label: nav.about, href: `${base}#o-nama` },
@@ -89,7 +90,7 @@ export function Footer({ locale, t, nav, contact }: { locale: Locale; t: Dict["f
         <div className="flex flex-col items-center justify-between gap-4 border-t border-gold/15 py-8 text-xs text-warm-white/50 sm:flex-row">
           <p>© {year} {site.name}. {t.rights}</p>
           <div className="flex items-center gap-6">
-            <Link href={`${base}/privatnost`} className="link-underline hover:text-warm-white">{t.privacy}</Link>
+            <Link href={`/${locale}/privatnost`} className="link-underline hover:text-warm-white">{t.privacy}</Link>
             <a href="#top" aria-label={t.backToTop} className="flex h-9 w-9 items-center justify-center rounded-full border border-warm-white/20 transition-colors hover:border-gold hover:text-gold">
               <ArrowUp className="h-4 w-4" strokeWidth={1.5} />
             </a>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import type { SiteImage } from "@/content/images";
 import type { Locale } from "@/i18n/config";
+import { withBase } from "@/lib/base";
 
 type Props = {
   image: SiteImage;
@@ -24,7 +25,7 @@ export function Photo({ image, locale, sizes, priority, className = "", imgClass
     return (
       <div className={`${pos} overflow-hidden ${className}`}>
         <Image
-          src={image.src}
+          src={withBase(image.src)}
           alt={image.alt[locale]}
           fill
           sizes={sizes}

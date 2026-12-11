@@ -8,6 +8,7 @@ import { Reveal } from "../ui/Reveal";
 import { Wave } from "../ui/Wave";
 import { images } from "@/content/images";
 import type { Dict, Locale } from "@/i18n/config";
+import { withBase } from "@/lib/base";
 
 export function Bar({ locale, t }: { locale: Locale; t: Dict["bar"] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -47,7 +48,7 @@ export function Bar({ locale, t }: { locale: Locale; t: Dict["bar"] }) {
           <ul className="mt-12 border-t border-gold/20">
             {t.categories.map((c, i) => (
               <Reveal as="li" key={c.title} delay={0.1 + i * 0.08} className="group border-b border-gold/20">
-                <a href={`/${locale}/jelovnik#${["kafa", "kokteli", "vina", "osvezavajuca-pica"][i]}`} className="flex items-center gap-6 py-5">
+                <a href={withBase(`/${locale}/jelovnik#${["kafa", "kokteli", "vina", "osvezavajuca-pica"][i]}`)} className="flex items-center gap-6 py-5">
                   <span className="font-serif text-sm italic text-gold">0{i + 1}</span>
                   <span className="flex-1">
                     <span className="block font-serif text-2xl transition-colors duration-500 group-hover:text-gold sm:text-[1.75rem]">{c.title}</span>

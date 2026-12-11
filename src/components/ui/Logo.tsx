@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBase } from "@/lib/base";
 
 /**
  * Originalni KUTAK Gastro Bar logotip.
@@ -9,7 +10,7 @@ import Image from "next/image";
 export function Logo({ className = "", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <Image
-      src="/images/logo-kutak.png"
+      src={withBase("/images/logo-kutak.png")}
       alt="KUTAK Gastro Bar"
       width={1200}
       height={349}

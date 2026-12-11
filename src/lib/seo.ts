@@ -15,7 +15,7 @@ export function pageMetadata({
   path?: string;
 }): Metadata {
   const url = `${siteUrl}/${locale}${path}`;
-  const og = images.hero.src ?? "/images/logo-kutak.png";
+  const og = `${siteUrl}${images.hero.src ?? "/images/logo-kutak.png"}`;
   return {
     metadataBase: new URL(siteUrl),
     title,

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { CalendarDays, Menu, X } from "lucide-react";
 import { Logo } from "./ui/Logo";
 import type { Dict, Locale } from "@/i18n/config";
+import { withBase } from "@/lib/base";
 
 type Props = { locale: Locale; t: Dict["nav"]; isHome?: boolean };
 
@@ -18,7 +19,8 @@ export function Header({ locale, t, isHome = false }: Props) {
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const base = `/${locale}`;
+  const home = `/${locale}`;
+  const base = withBase(home);
   const anchor = (id: string) => (isHome ? `#${id}` : `${base}#${id}`);
 
   const links = [
@@ -90,7 +92,7 @@ export function Header({ locale, t, isHome = false }: Props) {
         }`}
       >
         <div className="container-lux flex items-center justify-between gap-6">
-          <Link href={base} aria-label="KUTAK Gastro Bar — početna" className="shrink-0">
+          <Link href={home} aria-label="KUTAK Gastro Bar — početna" className="shrink-0">
             <Logo priority className={`transition-all duration-700 ${solid ? "w-[118px] lg:w-[138px]" : "w-[132px] lg:w-[168px]"}`} />
           </Link>
 

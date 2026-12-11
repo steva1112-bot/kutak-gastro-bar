@@ -11,6 +11,7 @@ import { DishGallery } from "@/components/DishGallery";
 import { site, siteUrl, telHref } from "@/content/site";
 import { getDictionary, type Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
+import { withBase } from "@/lib/base";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -58,7 +59,7 @@ export default async function MenuPage({ params }: Props) {
           <div aria-hidden className="grain absolute inset-0" />
           <Botanical flip className="pointer-events-none absolute -right-6 top-24 w-40 text-gold/25 sm:w-56" />
           <div className="container-lux relative">
-            <a href={`/${locale}`} className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-warm-white/60 transition-colors hover:text-gold">
+            <a href={withBase(`/${locale}`)} className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-warm-white/60 transition-colors hover:text-gold">
               <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.5} /> {m.back}
             </a>
             <Reveal>
@@ -192,7 +193,7 @@ export default async function MenuPage({ params }: Props) {
                   </a>
                 )}
               </div>
-              <a href={`/${locale}#rezervacija`} className="btn-gold w-full">{t.nav.reserve}</a>
+              <a href={withBase(`/${locale}#rezervacija`)} className="btn-gold w-full">{t.nav.reserve}</a>
             </div>
           </aside>
         </div>

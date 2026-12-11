@@ -9,6 +9,7 @@ import { Botanical } from "../ui/Botanical";
 import { images } from "@/content/images";
 import { site } from "@/content/site";
 import type { Dict, Locale } from "@/i18n/config";
+import { withBase } from "@/lib/base";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -88,7 +89,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dict["hero"] }) {
             {t.subtitle}
           </motion.p>
           <motion.div {...line(1)} className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <a href={`/${locale}/jelovnik`} className="btn-gold group">
+            <a href={withBase(`/${locale}/jelovnik`)} className="btn-gold group">
               {t.ctaMenu}
               <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} />
             </a>

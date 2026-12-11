@@ -6,6 +6,7 @@ import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import type { Locale } from "@/i18n/config";
+import { withBase } from "@/lib/base";
 
 type Item = { src: string; name: { sr: string; en: string } };
 type Labels = { open: string; close: string; prev: string; next: string; counter: string };
@@ -79,7 +80,7 @@ export function DishGallery({ locale, eyebrow, title, items, labels }: { locale:
               >
                 <span className="relative block aspect-square overflow-hidden bg-cream-dark">
                   <Image
-                    src={it.src}
+                    src={withBase(it.src)}
                     alt={it.name[locale]}
                     fill
                     sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"
@@ -137,7 +138,7 @@ export function DishGallery({ locale, eyebrow, title, items, labels }: { locale:
                   onDragEnd={onDragEnd}
                   className="relative h-full max-h-[75vh] w-full max-w-3xl cursor-grab touch-pan-y active:cursor-grabbing"
                 >
-                  <Image src={current.src} alt={current.name[locale]} fill sizes="100vw" className="object-contain" />
+                  <Image src={withBase(current.src)} alt={current.name[locale]} fill sizes="100vw" className="object-contain" />
                 </motion.div>
               </AnimatePresence>
               <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-warm-white/25 text-warm-white transition-colors hover:border-gold hover:text-gold sm:flex">

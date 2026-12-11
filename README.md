@@ -81,3 +81,10 @@ podržan jer forma za rezervacije koristi serversku rutu.
 - Pristupačnost: skip link, aria oznake, fokus stilovi, lightbox sa tastaturom (← → Esc) i swipe-om
 - Strana Jelovnik sa kategorijama, cenama i legendom alergena (14 EU alergena)
 - Politika privatnosti (privremeni tekst — uskladiti sa ZZPL pre objave)
+
+## Probna verzija na GitHub Pages
+
+Svaki push na granu `main` automatski objavljuje statičku probnu verziju
+(`.github/workflows/pages.yml`) na adresi `https://<korisnik>.github.io/kutak-gastro-bar/`.
+U toj verziji forma za rezervacije nije aktivna (GitHub Pages nema server), pa posetilac dobija
+poruku da pozove telefonom. Za pravu objavu sa rezervacijama koristite Vercel.

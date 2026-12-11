@@ -1,0 +1,55 @@
+name: Objavi probnu verziju na GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: "true"
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Statička verzija nema server, pa se API ruta za rezervacije izostavlja.
+      - run: rm -rf src/app/api
+      - run: npm run build
+      - name: Početna adresa preusmerava na srpsku verziju
+        run: |
+          cat > out/index.html <<HTML
+          <!doctype html><html lang="sr"><head><meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=./sr/">
+          <link rel="canonical" href="./sr/"><title>KUTAK Gastro Bar</title></head>
+          <body><a href="./sr/">KUTAK Gastro Bar</a></body></html>
+          HTML
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

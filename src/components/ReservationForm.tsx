@@ -38,7 +38,7 @@ export function ReservationForm({ locale, t, tel }: { locale: Locale; t: Dict["r
       if (res.ok && json.ok) {
         setStatus("success");
         form.reset();
-      } else if (json.error === "not_configured") {
+      } else if (json.error === "not_configured" || res.status === 404 || res.status === 405) {
         setStatus("notConfigured");
       } else if (json.error === "invalid" && json.fields) {
         setErrors(json.fields);
