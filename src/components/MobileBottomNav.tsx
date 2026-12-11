@@ -25,7 +25,7 @@ export function MobileBottomNav({ locale, t, tel, isHome }: { locale: Locale; t:
       animate={{ y: visible ? 0 : 110, opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-x-3 bottom-3 z-40 flex overflow-hidden rounded-[3px] border border-gold/25 bg-forest-deep/92 text-warm-white shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)] backdrop-blur-md lg:hidden"
-      style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+      style={{ marginBottom: "env(safe-area-inset-bottom)", marginLeft: "env(safe-area-inset-left)", marginRight: "env(safe-area-inset-right)" }}
     >
       <a href={withBase(`/${locale}/jelovnik`)} className={item}>
         <BookOpen aria-hidden className="h-[18px] w-[18px] text-gold" strokeWidth={1.4} />

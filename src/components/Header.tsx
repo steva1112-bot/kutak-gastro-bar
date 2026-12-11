@@ -8,6 +8,7 @@ import { CalendarDays, Menu, X } from "lucide-react";
 import { Logo } from "./ui/Logo";
 import type { Dict, Locale } from "@/i18n/config";
 import { withBase } from "@/lib/base";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 
 type Props = { locale: Locale; t: Dict["nav"]; isHome?: boolean };
 
@@ -61,8 +62,10 @@ export function Header({ locale, t, isHome = false }: Props) {
   }, [isHome]);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    if (open) setTimeout(() => firstLinkRef.current?.focus(), 250);
+    if (open) {
+      lockScroll();
+      setTimeout(() => firstLinkRef.current?.focus({ preventScroll: true }), 250);
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && open) {
         setOpen(false);
@@ -70,8 +73,26 @@ export function Header({ locale, t, isHome = false }: Props) {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (open) unlockScroll();
+    };
   }, [open]);
+
+  // Zatvara meni, pa tek kad se skrol otključa ide na izabranu sekciju (iOS Safari).
+  const navigateFromMenu = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    setOpen(false);
+    setTimeout(() => {
+      if (href.startsWith("#")) {
+        document.getElementById(href.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", href);
+      } else {
+        window.location.href = href;
+      }
+    }, 60);
+  };
 
   const currentId = isMenuPage ? "jelovnik" : isHome ? active : "";
   const solid = scrolled || !isHome;
@@ -85,6 +106,7 @@ export function Header({ locale, t, isHome = false }: Props) {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,padding] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
           solid
             ? "bg-forest-deep/92 py-3 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md"
@@ -151,7 +173,7 @@ export function Header({ locale, t, isHome = false }: Props) {
             animate={{ clipPath: "circle(150% at 92% 4%)" }}
             exit={{ clipPath: "circle(0% at 92% 4%)" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[55] flex flex-col bg-forest-deep lg:hidden"
+            className="fixed inset-0 z-[55] flex flex-col overflow-y-auto overscroll-contain bg-forest-deep pb-[env(safe-area-inset-bottom)] lg:hidden"
           >
             <div className="grain pointer-events-none absolute inset-0" />
             <nav aria-label="Mobilna navigacija" className="container-lux relative flex flex-1 flex-col justify-center pt-24">
@@ -166,7 +188,7 @@ export function Header({ locale, t, isHome = false }: Props) {
                     <a
                       ref={i === 0 ? firstLinkRef : undefined}
                       href={l.href}
-                      onClick={() => setOpen(false)}
+                      onClick={(e) => navigateFromMenu(e, l.href)}
                       aria-current={currentId === l.id ? "true" : undefined}
                       className="group flex items-baseline gap-5 py-2 font-serif text-[2.4rem] leading-tight text-warm-white transition-colors hover:text-gold aria-[current=true]:text-gold"
                     >
@@ -182,7 +204,7 @@ export function Header({ locale, t, isHome = false }: Props) {
                 transition={{ delay: 0.7, duration: 0.7 }}
                 className="mt-10 flex items-center justify-between border-t border-warm-white/10 pt-8"
               >
-                <a href={anchor("rezervacija")} onClick={() => setOpen(false)} className="btn-gold">
+                <a href={anchor("rezervacija")} onClick={(e) => navigateFromMenu(e, anchor("rezervacija"))} className="btn-gold">
                   {t.reserve}
                 </a>
                 <div className="flex items-center gap-2 text-sm font-semibold tracking-[0.12em]">

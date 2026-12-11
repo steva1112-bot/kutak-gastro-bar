@@ -23,7 +23,7 @@ export function Footer({ locale, t, nav, contact }: { locale: Locale; t: Dict["f
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-forest-deep pb-28 text-warm-white lg:pb-10">
+    <footer className="relative bg-forest-deep pb-[calc(7rem+env(safe-area-inset-bottom))] text-warm-white lg:pb-10">
       <div className="absolute inset-x-0 top-0 -translate-y-[calc(100%-1px)]">
         <Wave fill="var(--color-forest-deep)" />
       </div>

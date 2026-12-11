@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Providers } from "@/components/Providers";
@@ -18,6 +18,12 @@ const manrope = Manrope({
   variable: "--font-manrope",
   display: "swap",
 });
+
+export const metadata: Metadata = {
+  applicationName: "KUTAK Gastro Bar",
+  appleWebApp: { capable: true, title: "KUTAK", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false, address: false, email: false },
+};
 
 export const viewport: Viewport = {
   themeColor: "#0A1A13",

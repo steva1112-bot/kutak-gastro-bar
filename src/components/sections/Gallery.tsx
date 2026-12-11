@@ -8,6 +8,7 @@ import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { galleryLayout, images } from "@/content/images";
 import type { Dict, Locale } from "@/i18n/config";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 
 const ratioClass = { tall: "aspect-[3/4]", wide: "aspect-[4/3]", square: "aspect-square" } as const;
 
@@ -33,8 +34,8 @@ export function Gallery({ locale, t }: { locale: Locale; t: Dict["gallery"] }) {
 
   useEffect(() => {
     if (index === null) return;
-    document.documentElement.style.overflow = "hidden";
-    closeRef.current?.focus();
+    lockScroll();
+    closeRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") go(1);
@@ -43,7 +44,7 @@ export function Gallery({ locale, t }: { locale: Locale; t: Dict["gallery"] }) {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
+      unlockScroll();
     };
   }, [index, go, close]);
 

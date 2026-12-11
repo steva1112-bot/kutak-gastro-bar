@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import type { Locale } from "@/i18n/config";
 import { withBase } from "@/lib/base";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 
 type Item = { src: string; name: { sr: string; en: string } };
 type Labels = { open: string; close: string; prev: string; next: string; counter: string };
@@ -30,8 +31,8 @@ export function DishGallery({ locale, eyebrow, title, items, labels }: { locale:
 
   useEffect(() => {
     if (index === null) return;
-    document.documentElement.style.overflow = "hidden";
-    closeRef.current?.focus();
+    lockScroll();
+    closeRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") go(1);
@@ -40,7 +41,7 @@ export function DishGallery({ locale, eyebrow, title, items, labels }: { locale:
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
+      unlockScroll();
     };
   }, [index, go, close]);
 

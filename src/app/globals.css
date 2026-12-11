@@ -37,7 +37,13 @@
   }
   body {
     @apply bg-cream font-sans text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
   }
+  a, button, [role="button"], input, select, textarea, label {
+    touch-action: manipulation;
+  }
+  img { -webkit-user-drag: none; }
   ::selection { background: var(--color-gold); color: var(--color-forest-deep); }
   :focus-visible {
     outline: 2px solid var(--color-gold);
@@ -76,9 +82,12 @@
     @apply origin-left scale-x-100;
   }
   .field {
-    @apply w-full rounded-[2px] border border-warm-white/20 bg-forest-deep/40 px-4 py-3.5 text-[0.95rem] text-warm-white placeholder:text-warm-white/35 transition-colors duration-300 outline-none backdrop-blur-sm;
+    @apply min-h-[52px] w-full appearance-none rounded-[2px] border border-warm-white/20 bg-forest-deep/40 px-4 py-3.5 text-base sm:text-[0.95rem] text-warm-white placeholder:text-warm-white/35 transition-colors duration-300 outline-none backdrop-blur-sm;
   }
   .field:focus { @apply border-gold bg-forest-deep/60; }
+  /* iOS Safari: datum/vreme poravnati levo i iste visine kao ostala polja */
+  .field::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+  .field::-webkit-datetime-edit { padding: 0; }
   .field[aria-invalid="true"] { @apply border-[#e0a08a]; }
   .grain {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
