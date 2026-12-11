@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #10281e;
+  --color-forest-deep: #0a1a13;
+  --color-forest-soft: #183a2c;
+  --color-gold: #c6a36d;
+  --color-gold-light: #dcc196;
+  --color-gold-dark: #a8854f;
+  --color-cream: #f5f0e6;
+  --color-cream-dark: #ebe3d3;
+  --color-warm-white: #fffcf7;
+  --color-ink: #171c18;
+  --color-ink-soft: #4a524c;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --tracking-eyebrow: 0.28em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  ::selection { background: var(--color-gold); color: var(--color-forest-deep); }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(78%) sepia(25%) saturate(500%) hue-rotate(358deg);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-semibold uppercase sm:text-xs;
+    letter-spacing: var(--tracking-eyebrow);
+  }
+  .display {
+    @apply font-serif font-medium leading-[1.02] tracking-[-0.01em];
+  }
+  .container-lux {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-1.5 left-0 h-px w-full origin-right scale-x-0 bg-gold transition-transform duration-500;
+    transition-timing-function: var(--ease-lux);
+  }
+  .link-underline:hover::after,
+  .link-underline[aria-current="true"]::after,
+  .link-underline[aria-current="page"]::after {
+    @apply origin-left scale-x-100;
+  }
+  .field {
+    @apply w-full rounded-[2px] border border-warm-white/20 bg-forest-deep/40 px-4 py-3.5 text-[0.95rem] text-warm-white placeholder:text-warm-white/35 transition-colors duration-300 outline-none backdrop-blur-sm;
+  }
+  .field:focus { @apply border-gold bg-forest-deep/60; }
+  .field[aria-invalid="true"] { @apply border-[#e0a08a]; }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  80% { transform: translateY(12px); opacity: 0; }
+  100% { opacity: 0; }
+}
+.animate-scroll-dot { animation: scroll-dot 2.2s var(--ease-lux) infinite; }
+
+@keyframes kenburns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-[2px] px-7 py-4 text-[0.72rem] font-bold uppercase tracking-[0.2em] transition-all duration-500;
+  transition-timing-function: var(--ease-lux);
+}
+@utility btn-gold {
+  @apply btn bg-gold text-forest-deep hover:bg-gold-light;
+}
+@utility btn-outline-light {
+  @apply btn border border-warm-white/70 text-warm-white hover:border-gold hover:text-gold;
+}
+@utility btn-outline-dark {
+  @apply btn border border-forest/80 text-forest hover:bg-forest hover:text-cream;
+}
+
+@media (min-width: 1024px) {
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 14%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 14%, #000 42%);
+  }
+}
